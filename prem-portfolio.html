@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="Prem Kumar – Creative Designer & Brand Strategist. 10+ years crafting bold brand identities, motion graphics & digital visuals.">
+<title>Prem Kumar — Creative Designer & Brand Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05050f;--bg2:#080818;--surf:rgba(255,255,255,.04);--surf2:rgba(255,255,255,.07);
+  --bdr:rgba(255,255,255,.08);--txt:#f1f5f9;--muted:rgba(241,245,249,.5);
+  --pur:#7C3AED;--cyn:#06B6D4;--pnk:#EC4899;--amb:#F59E0B;--grn:#10B981;
+  --g1:linear-gradient(135deg,#7C3AED,#EC4899);
+  --g2:linear-gradient(135deg,#06B6D4,#10B981);
+  --g3:linear-gradient(135deg,#F59E0B,#EC4899);
+  --fd:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:var(--fb);overflow-x:hidden;cursor:none}
+@media(max-width:768px){body{cursor:auto}}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--pur);border-radius:2px}
+::selection{background:rgba(124,58,237,.3)}
+
+/* CURSOR */
+#cur{position:fixed;width:10px;height:10px;background:var(--cyn);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .3s,height .3s,background .3s}
+#curf{position:fixed;width:38px;height:38px;border:1.5px solid rgba(6,182,212,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+#cur.h{width:18px;height:18px;background:var(--pnk)}
+#curf.h{width:55px;height:55px;border-color:rgba(236,72,153,.35)}
+
+/* PRELOADER */
+#pre{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#pre.gone{opacity:0;visibility:hidden}
+.pre-logo{font-family:var(--fd);font-size:3.5rem;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:2rem;letter-spacing:-.03em}
+.pre-bar{width:180px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.pre-fill{height:100%;background:var(--g1);border-radius:2px;animation:preload 1.8s ease forwards}
+@keyframes preload{from{width:0}to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .3s}
+nav.sc{background:rgba(5,5,15,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);padding:.9rem 3rem}
+.nl{font-family:var(--fd);font-size:1.5rem;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none}
+.nlinks{display:flex;gap:2.5rem;list-style:none}
+.nlinks a{color:var(--muted);text-decoration:none;font-size:.8125rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:color .3s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--cyn);transition:width .3s}
+.nlinks a:hover{color:var(--txt)}
+.nlinks a:hover::after{width:100%}
+.ncta{background:var(--g1)!important;color:#fff!important;padding:.6rem 1.5rem;border-radius:100px;font-weight:600!important;letter-spacing:.02em!important;text-transform:none!important;transition:transform .3s,box-shadow .3s!important}
+.ncta::after{display:none!important}
+.ncta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,58,237,.45)!important}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;background:none;border:none}
+.hbg span{display:block;width:24px;height:2px;background:var(--txt);border-radius:2px;transition:all .3s}
+.mnav{display:none;position:fixed;inset:0;background:rgba(5,5,15,.97);backdrop-filter:blur(20px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mnav.open{display:flex}
+.mnav a{font-family:var(--fd);font-size:2.5rem;font-weight:700;color:var(--txt);text-decoration:none;transition:color .3s}
+.mnav a:hover{color:var(--cyn)}
+.mcls{position:absolute;top:1.5rem;right:2rem;font-size:2rem;color:var(--txt);cursor:pointer;background:none;border:none;font-family:var(--fb)}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  nav.sc{padding:.75rem 1.5rem}
+  .nlinks{display:none}
+  .hbg{display:flex}
+}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;overflow:hidden}
+#tc{position:absolute;inset:0;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.12;pointer-events:none}
+.o1{width:700px;height:700px;background:var(--pur);top:-150px;left:-150px;animation:ob1 9s ease-in-out infinite}
+.o2{width:600px;height:600px;background:var(--cyn);bottom:-150px;right:-150px;animation:ob2 11s ease-in-out infinite}
+.o3{width:500px;height:500px;background:var(--pnk);top:40%;left:40%;animation:ob3 7s ease-in-out infinite}
+.o4{width:400px;height:400px;background:var(--amb);top:20%;right:10%;animation:ob1 13s ease-in-out infinite reverse}
+@keyframes ob1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.08)}}
+@keyframes ob2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-25px,25px) scale(1.05)}}
+@keyframes ob3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.hcont{position:relative;z-index:2;max-width:940px}
+.hbadge{display:inline-flex;align-items:center;gap:.5rem;background:var(--surf2);border:1px solid var(--bdr);padding:.5rem 1.25rem;border-radius:100px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyn);margin-bottom:2rem;backdrop-filter:blur(10px)}
+.dot{width:6px;height:6px;background:var(--grn);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+.ht{font-family:var(--fd);font-size:clamp(2.8rem,8vw,7rem);font-weight:800;line-height:1.04;margin-bottom:1.5rem;letter-spacing:-.025em}
+.ht .l1{display:block;color:var(--txt)}
+.ht .l2{display:block;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ht .l3{display:block;background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsub{font-size:1.1rem;color:var(--muted);max-width:540px;margin:0 auto 2.5rem;line-height:1.75}
+.hctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 2rem;border-radius:100px;font-size:.9375rem;font-weight:600;text-decoration:none;transition:all .3s;border:none;cursor:pointer;font-family:var(--fb)}
+.bp{background:var(--g1);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.3)}
+.bp:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(124,58,237,.55)}
+.bs{background:var(--surf2);color:var(--txt);border:1px solid var(--bdr);backdrop-filter:blur(10px)}
+.bs:hover{border-color:var(--cyn);transform:translateY(-3px);box-shadow:0 12px 35px rgba(6,182,212,.2)}
+.hstats{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap}
+.st .sn{font-family:var(--fd);font-size:2.5rem;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.st .sl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.hscroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--muted);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.sline{width:1px;height:50px;background:linear-gradient(to bottom,var(--cyn),transparent);animation:sdn 2s ease-in-out infinite}
+@keyframes sdn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SECTIONS */
+section{padding:7rem 2rem;position:relative}
+.cont{max-width:1200px;margin:0 auto}
+.slbl{font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cyn);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem}
+.slbl::before{content:'';display:block;width:2rem;height:1px;background:var(--cyn)}
+.stit{font-family:var(--fd);font-size:clamp(2rem,4vw,3.5rem);font-weight:800;line-height:1.1;letter-spacing:-.025em;margin-bottom:1.5rem}
+.gt{background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:900px){.ag{grid-template-columns:1fr;gap:3rem}}
+.aiw{position:relative;perspective:900px}
+.aic{border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--bdr);transition:transform .4s}
+.aic:hover{transform:rotateY(-6deg) rotateX(5deg)}
+.aip{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#0a0020 0%,#1a0a3e 50%,#0a1830 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+.aii{font-family:var(--fd);font-size:6rem;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.ail{color:var(--muted);font-size:.875rem;letter-spacing:.1em;text-transform:uppercase}
+.afb{position:absolute;background:rgba(5,5,16,.88);backdrop-filter:blur(12px);border:1px solid var(--bdr);border-radius:14px;padding:.875rem 1.25rem;font-size:.875rem;font-weight:600}
+.bex{top:1.5rem;right:-1.5rem;background:var(--g1);color:#fff;border:none}
+.bav{bottom:1.5rem;left:-1.5rem;display:flex;align-items:center;gap:.5rem}
+@media(max-width:900px){.bex{right:1rem}.bav{left:1rem}}
+.adsc{color:var(--muted);line-height:1.8;font-size:1.05rem;margin-bottom:1.75rem}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem}
+.ski .skh{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;margin-bottom:.4rem}
+.ski .skp{color:var(--cyn)}
+.skb{height:4px;background:var(--surf2);border-radius:2px;overflow:hidden}
+.skf{height:100%;border-radius:2px;width:0%;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.tr{display:flex;flex-wrap:wrap;gap:.625rem}
+.tt{background:var(--surf);border:1px solid var(--bdr);padding:.375rem .875rem;border-radius:100px;font-size:.78rem;color:var(--muted);transition:all .3s;cursor:default}
+.tt:hover{border-color:var(--cyn);color:var(--cyn);background:rgba(6,182,212,.05)}
+
+/* PROJECTS */
+#projects{background:var(--bg)}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem}
+.pf{display:flex;gap:.625rem;flex-wrap:wrap}
+.fb{background:var(--surf);border:1px solid var(--bdr);color:var(--muted);padding:.5rem 1.25rem;border-radius:100px;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .3s;font-family:var(--fb)}
+.fb.act,.fb:hover{background:var(--g1);border-color:transparent;color:#fff}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
+@media(max-width:768px){.pg{grid-template-columns:1fr}}
+.pc{background:var(--surf);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.pc:hover{border-color:rgba(255,255,255,.15);box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.piw{position:relative;overflow:hidden;aspect-ratio:16/10}
+.piw img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.pc:hover .piw img{transform:scale(1.07)}
+.po{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(5,5,15,.92) 100%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.5rem}
+.pc:hover .po{opacity:1}
+.pvb{display:flex;align-items:center;gap:.5rem;background:#fff;color:#05050f;padding:.6rem 1.25rem;border-radius:100px;font-size:.78rem;font-weight:700;letter-spacing:.03em}
+.pi{padding:1.375rem 1.5rem 1.5rem}
+.ptags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.ptag{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .75rem;border-radius:100px}
+.ptit{font-family:var(--fd);font-size:1.1875rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
+.pdsc{font-size:.84rem;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+.pft{display:flex;justify-content:space-between;align-items:center}
+.pyr{font-size:.78rem;color:var(--muted)}
+.plnk{display:flex;align-items:center;gap:.375rem;font-size:.78rem;font-weight:600;color:var(--cyn);text-decoration:none;transition:gap .3s}
+.plnk:hover{gap:.625rem}
+
+/* LIGHTBOX */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10000;display:none;align-items:center;justify-content:center;padding:2rem;backdrop-filter:blur(12px)}
+#lb.open{display:flex}
+.lbi{position:relative;max-width:900px;width:100%;max-height:90vh}
+.lbc{position:absolute;top:-3rem;right:0;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;opacity:.6;transition:opacity .2s;padding:.5rem;font-family:var(--fb)}
+.lbc:hover{opacity:1}
+.lbiw{border-radius:16px;overflow:hidden;max-height:68vh}
+.lbiw img{width:100%;height:100%;object-fit:contain;max-height:68vh}
+.lbn{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.25rem}
+.lbp,.lbnx{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;font-size:1.1rem;font-family:var(--fb)}
+.lbp:hover,.lbnx:hover{background:var(--g1);border-color:transparent}
+.lbct{font-size:.875rem;color:var(--muted);min-width:56px;text-align:center}
+.lbtit{text-align:center;font-family:var(--fd);font-size:1.1rem;font-weight:700;margin-top:.875rem}
+.lbth{display:flex;gap:.5rem;margin-top:1rem;overflow-x:auto;padding-bottom:.25rem;justify-content:center}
+.lbt{width:58px;height:38px;border-radius:8px;overflow:hidden;cursor:pointer;opacity:.45;transition:opacity .2s,border-color .2s;flex-shrink:0;border:2px solid transparent}
+.lbt.act{opacity:1;border-color:var(--cyn)}
+.lbt img{width:100%;height:100%;object-fit:cover}
+
+/* SERVICES */
+#services{background:var(--bg2)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:3.5rem}
+.sc{background:var(--surf);border:1px solid var(--bdr);border-radius:20px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
+.sc:hover{border-color:rgba(255,255,255,.12);transform:translateY(-5px)}
+.sc:hover::before{opacity:1}
+.sc:nth-child(1)::before{background:var(--g1)}
+.sc:nth-child(2)::before{background:var(--g2)}
+.sc:nth-child(3)::before{background:var(--g3)}
+.sc:nth-child(4)::before{background:linear-gradient(135deg,var(--grn),var(--cyn))}
+.sc:nth-child(5)::before{background:var(--g1)}
+.sc:nth-child(6)::before{background:var(--g2)}
+.sic{font-size:2.25rem;margin-bottom:1.25rem;display:block}
+.sct{font-family:var(--fd);font-size:1.125rem;font-weight:700;margin-bottom:.75rem}
+.scd{font-size:.875rem;color:var(--muted);line-height:1.72}
+
+/* CONTACT */
+#contact{background:var(--bg);text-align:center}
+.cgl{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,.18),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ccard{background:var(--surf);border:1px solid var(--bdr);border-radius:28px;padding:4rem;max-width:680px;margin:0 auto;position:relative;overflow:hidden;backdrop-filter:blur(20px)}
+.ccard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,.05),rgba(6,182,212,.05));pointer-events:none}
+@media(max-width:600px){.ccard{padding:2.5rem 1.5rem}}
+.ctit{font-family:var(--fd);font-size:clamp(2rem,5vw,2.75rem);font-weight:800;letter-spacing:-.025em;margin-bottom:1rem}
+.csub{color:var(--muted);font-size:1rem;line-height:1.75;max-width:460px;margin:0 auto 2.5rem}
+.cls{display:flex;flex-direction:column;gap:.875rem;max-width:400px;margin:0 auto 2.5rem}
+.cl{display:flex;align-items:center;gap:1rem;background:var(--surf2);border:1px solid var(--bdr);border-radius:14px;padding:.9375rem 1.5rem;text-decoration:none;color:var(--txt);transition:all .3s;font-weight:500}
+.cl:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.15);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cli{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.clt{display:flex;flex-direction:column;gap:.1rem}
+.cll{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.clv{font-size:.9375rem;font-weight:600}
+.sr{display:flex;gap:.875rem;justify-content:center}
+.sb{width:42px;height:42px;border-radius:50%;background:var(--surf2);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--muted);font-size:.9375rem;font-weight:700;font-family:var(--fd);transition:all .3s}
+.sb:hover{background:var(--g1);border-color:transparent;color:#fff;transform:translateY(-3px)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--bdr);padding:2rem;text-align:center}
+.ft{color:var(--muted);font-size:.875rem}
+.ft a{color:var(--cyn);text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="pre">
+  <div class="pre-logo">PK</div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="curf"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nl">Prem Kumar</a>
+  <ul class="nlinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact" class="ncta">Hire Me</a></li>
+  </ul>
+  <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mnav" id="mnav">
+  <button class="mcls" id="mcls">✕</button>
+  <a href="#about" onclick="cmn()">About</a>
+  <a href="#projects" onclick="cmn()">Work</a>
+  <a href="#services" onclick="cmn()">Services</a>
+  <a href="#contact" onclick="cmn()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="tc"></canvas>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="orb o4"></div>
+
+  <div class="hcont rv">
+    <div class="hbadge"><span class="dot"></span>Available for Freelance &amp; Full-Time</div>
+    <h1 class="ht">
+      <span class="l1">Creative Designer</span>
+      <span class="l2">Brand Strategist</span>
+      <span class="l3">Visual Storyteller</span>
+    </h1>
+    <p class="hsub">10+ years crafting bold brand identities, motion experiences, and digital visuals that make brands unforgettable — from Bangalore to the world.</p>
+    <div class="hctas">
+      <a href="#projects" class="btn bp">View My Work ↗</a>
+      <a href="https://wa.me/916362553317" target="_blank" rel="noopener" class="btn bs">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hstats">
+      <div class="st"><span class="sn">10+</span><span class="sl">Years Exp.</span></div>
+      <div class="st"><span class="sn">120+</span><span class="sl">Projects</span></div>
+      <div class="st"><span class="sn">80+</span><span class="sl">Clients</span></div>
+      <div class="st"><span class="sn">15+</span><span class="sl">Brands Built</span></div>
+    </div>
+  </div>
+  <div class="hscroll"><span>Scroll</span><div class="sline"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="cont">
+    <div class="ag">
+      <div class="aiw rv">
+        <div class="aic" id="aic">
+          <div class="aip">
+            <div class="aii">PK</div>
+            <div class="ail">Creative Designer</div>
+          </div>
+        </div>
+        <div class="afb bex">10+ Years ✦</div>
+        <div class="afb bav"><span class="dot"></span>Available Now</div>
+      </div>
+      <div class="rv">
+        <div class="slbl">About Me</div>
+        <h2 class="stit">Design that <span class="gt">speaks</span><br>louder than words</h2>
+        <p class="adsc">I'm Prem Kumar, a creative designer and brand strategist based in Bangalore, India. With over 10 years of experience I specialize in bold brand identities, motion graphics, print design, and social media campaigns that drive real business results.</p>
+        <p class="adsc">From high-energy sports kits to delicate food labels — I bring every brand to life with precision, creativity, and strategic vision. Adobe Certified. Behance Featured.</p>
+        <div class="sg">
+          <div class="ski"><div class="skh"><span>Brand Identity</span><span class="skp">95%</span></div><div class="skb"><div class="skf" data-p="95" style="background:var(--g1)"></div></div></div>
+          <div class="ski"><div class="skh"><span>Motion Graphics</span><span class="skp">88%</span></div><div class="skb"><div class="skf" data-p="88" style="background:var(--g2)"></div></div></div>
+          <div class="ski"><div class="skh"><span>Print Design</span><span class="skp">92%</span></div><div class="skb"><div class="skf" data-p="92" style="background:var(--g3)"></div></div></div>
+          <div class="ski"><div class="skh"><span>Social Media</span><span class="skp">90%</span></div><div class="skb"><div class="skf" data-p="90" style="background:linear-gradient(135deg,var(--grn),var(--cyn))"></div></div></div>
+          <div class="ski"><div class="skh"><span>Logo Design</span><span class="skp">96%</span></div><div class="skb"><div class="skf" data-p="96" style="background:var(--g1)"></div></div></div>
+          <div class="ski"><div class="skh"><span>UI/UX Design</span><span class="skp">82%</span></div><div class="skb"><div class="skf" data-p="82" style="background:var(--g2)"></div></div></div>
+        </div>
+        <div class="tr">
+          <span class="tt">Adobe Photoshop</span><span class="tt">Adobe Illustrator</span><span class="tt">After Effects</span><span class="tt">Premiere Pro</span><span class="tt">Figma</span><span class="tt">InDesign</span><span class="tt">InShot</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="cont">
+    <div class="ph">
+      <div>
+        <div class="slbl">Portfolio</div>
+        <h2 class="stit rv">Featured <span class="gt">Projects</span></h2>
+      </div>
+      <div class="pf rv">
+        <button class="fb act" data-f="all">All</button>
+        <button class="fb" data-f="branding">Branding</button>
+        <button class="fb" data-f="social">Social</button>
+        <button class="fb" data-f="print">Print</button>
+        <button class="fb" data-f="motion">Motion</button>
+      </div>
+    </div>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="cont">
+    <div class="slbl">What I Do</div>
+    <h2 class="stit rv">Services I <span class="gt">Offer</span></h2>
+    <p class="adsc rv" style="max-width:540px">End-to-end creative solutions — from strategy to execution — tailored for brands that want to stand out and be remembered.</p>
+    <div class="svc">
+      <div class="sc rv"><span class="sic">🎨</span><h3 class="sct">Brand Identity</h3><p class="scd">Logo design, visual systems, brand guidelines and complete identity kits that make your brand cohesive and memorable.</p></div>
+      <div class="sc rv"><span class="sic">📱</span><h3 class="sct">Social Media Design</h3><p class="scd">Eye-catching posts, stories, reels and paid ad creatives optimized for maximum engagement and reach.</p></div>
+      <div class="sc rv"><span class="sic">🎬</span><h3 class="sct">Motion Graphics</h3><p class="scd">Animated brand videos, product showcases, wedding cards and promotional reels using After Effects &amp; Premiere Pro.</p></div>
+      <div class="sc rv"><span class="sic">🖨️</span><h3 class="sct">Print &amp; Packaging</h3><p class="scd">Catalogues, brochures, packaging design, rubber stamps and all print collateral with print-ready precision.</p></div>
+      <div class="sc rv"><span class="sic">🏆</span><h3 class="sct">Sports &amp; Event Branding</h3><p class="scd">Team kits, event identities and campaign visuals that capture the energy and spirit of sports and live events.</p></div>
+      <div class="sc rv"><span class="sic">💻</span><h3 class="sct">UI &amp; Web Design</h3><p class="scd">Landing pages, website mockups and UI screens designed in Figma with modern layouts and user-first thinking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="cgl"></div>
+  <div class="cont">
+    <div class="ccard rv">
+      <div class="slbl" style="justify-content:center">Get In Touch</div>
+      <h2 class="ctit">Let's create something <span class="gt">amazing</span></h2>
+      <p class="csub">Have a project in mind? I'd love to hear from you. Let's build something remarkable together.</p>
+      <div class="cls">
+        <a href="tel:+916362553317" class="cl">
+          <div class="cli" style="background:rgba(124,58,237,.15)">📞</div>
+          <div class="clt"><span class="cll">Phone</span><span class="clv">+91 6362553317</span></div>
+        </a>
+        <a href="https://wa.me/916362553317" target="_blank" rel="noopener" class="cl">
+          <div class="cli" style="background:rgba(16,185,129,.15)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#10B981"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div class="clt"><span class="cll">WhatsApp</span><span class="clv">Chat with me instantly</span></div>
+        </a>
+        <a href="mailto:premflemen@gmail.com" class="cl">
+          <div class="cli" style="background:rgba(6,182,212,.15)">✉️</div>
+          <div class="clt"><span class="cll">Email</span><span class="clv">premflemen@gmail.com</span></div>
+        </a>
+        <a href="https://www.behance.net/premflemen" target="_blank" rel="noopener" class="cl">
+          <div class="cli" style="background:rgba(236,72,153,.15)">🎨</div>
+          <div class="clt"><span class="cll">Behance Portfolio</span><span class="clv">behance.net/premflemen</span></div>
+        </a>
+      </div>
+      <div class="sr">
+        <a href="https://www.behance.net/premflemen" target="_blank" rel="noopener" class="sb">Be</a>
+        <a href="https://wa.me/916362553317" target="_blank" rel="noopener" class="sb" title="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="tel:+916362553317" class="sb">📞</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><p class="ft">© 2026 Prem Kumar · Creative Designer &amp; Brand Strategist · Bangalore, India · <a href="https://www.behance.net/premflemen" target="_blank">Behance</a></p></footer>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <div class="lbi">
+    <button class="lbc" id="lbc">✕</button>
+    <div class="lbiw"><img id="lbimg" src="" alt=""></div>
+    <div class="lbn">
+      <button class="lbp" id="lbp">‹</button>
+      <span class="lbct" id="lbct">1/1</span>
+      <button class="lbnx" id="lbnx">›</button>
+    </div>
+    <h3 class="lbtit" id="lbtit"></h3>
+    <div class="lbth" id="lbth"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script>
+/* ---- DATA ---- */
+const PX=[
+ {id:1,t:"Landing Page Design",f:"branding",y:"2026",d:"Modern landing page UI with conversion-focused layout and bold visual hierarchy.",tags:[["UI Design","rgba(124,58,237,.15)","#7C3AED"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/58fc53248005567.69e7c44daf912.png",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/58fc53248005567.69e7c44daf912.png"],url:"https://www.behance.net/gallery/248005567/Landing-page"},
+ {id:2,t:"SuperK — Full Brand Identity",f:"branding",y:"2026",d:"Complete brand identity system — logo, packaging, signage, and visual language for a supermarket chain.",tags:[["Brand Identity","rgba(236,72,153,.15)","#EC4899"],["Branding","rgba(236,72,153,.1)","#EC4899"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/dfb4a8247992263.69e790073d0ca.png",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/dfb4a8247992263.69e790073d0ca.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1301f8247992263.69e790073e947.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c61c9e247992263.69e790074051e.png"],url:"https://www.behance.net/gallery/247992263/SuperK-Supermarket"},
+ {id:3,t:"SuperK — Social Media Campaigns",f:"social",y:"2026",d:"Price-led FMCG social media campaign across Instagram, print ads, and paid promotions.",tags:[["Social Media","rgba(6,182,212,.15)","#06B6D4"],["FMCG","rgba(6,182,212,.1)","#06B6D4"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/859851241647661.695d035843b6e.jpg",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/859851241647661.695d035843b6e.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/789265241647661.695d035846e0a.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/701075241647661.695d0358422a1.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1d4313241647661.695d035842a46.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/7683d8241647661.695d03584342f.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2dcb12241647661.695d03584431d.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/30972e241647661.695d035845a45.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2da20e241647661.695d0358463f6.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c8532d241647661.695d035840578.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/46fc6f241647661.695d035845327.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/073c30241647661.695d035844c12.png","https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/8c5705241647661.695d035840ee7.jpg"],url:"https://www.behance.net/gallery/241647661/Social-media-SuperK-Supermarkets"},
+ {id:4,t:"The Yellow Closet — Brand Identity",f:"branding",y:"2026",d:"Full brand identity for a home decor brand — logo, Instagram visual system, and presentation deck.",tags:[["Brand Identity","rgba(245,158,11,.15)","#F59E0B"],["Home Décor","rgba(245,158,11,.1)","#F59E0B"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5fea8f241607435.695c2a2df3e4f.png",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5fea8f241607435.695c2a2df3e4f.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2fd0e1241607435.695c2a2e0363a.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5ad672241607435.695c2a2df35c8.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e58428241607435.695c2a2e04605.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/acf156241607435.695c2a2e05386.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/3472cf241607435.695c2a2e058fa.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/11be6f241607435.695c2a2e04baa.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/917bc4241607435.695c2a2e00785.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f27d8a241607435.695c2a2e03e0c.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/67134b241607435.695c2a2df253b.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/732793241607435.695c2a2e00f54.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8ba458241607435.695c2a2e02dd8.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/816913241607435.695c2a2e01c9d.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/211b94241607435.695c2a2e001c5.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/09bb49241607435.695c2a2e024f0.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ed6de1241607435.695c2a2df2dc9.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ecbaf8241607435.695c2a2df1ee8.png"],url:"https://www.behance.net/gallery/241607435/The-Yellow-Closet-Brand"},
+ {id:5,t:"SuperK — Brand Kit & Motion",f:"branding",y:"2025",d:"Brand kit and motion graphics covering print, digital, and animation for a grocery retail chain.",tags:[["Brand Kit","rgba(124,58,237,.15)","#7C3AED"],["Motion","rgba(124,58,237,.1)","#7C3AED"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/bd030f241259299.6952e2274c9f1.png",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/bd030f241259299.6952e2274c9f1.png","https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/60996e241259299.6952e2274dda1.png","https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/41ec86241259299.6952e22753a9e.png"],url:"https://www.behance.net/gallery/241259299/SuperK-Supermarket"},
+ {id:6,t:"Wedding Card Video",f:"motion",y:"2024",d:"Cinematic wedding invitation video with custom motion design, elegant typography, and emotional storytelling.",tags:[["Motion Design","rgba(236,72,153,.15)","#EC4899"],["Video","rgba(236,72,153,.1)","#EC4899"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1e4e52215681621.67717fd6b63c4.jpg",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1e4e52215681621.67717fd6b63c4.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/62d24f215681621.67717fd6b542e.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/581fda215681621.67717fd6b5b56.jpeg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1ac97e215681621.67717fd6b4f4e.jpeg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f7af28215681621.67717fd6b4a1f.jpg"],url:"https://www.behance.net/gallery/215681621/Wedding-card-video"},
+ {id:7,t:"Cricket Team — Sports Branding",f:"branding",y:"2025",d:"Complete sports identity for an Indian cricket team — jersey, logo, team kit, and full digital branding.",tags:[["Sports Branding","rgba(16,185,129,.15)","#10B981"],["Logo","rgba(16,185,129,.1)","#10B981"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/55f854224586713.680dffc4ae514.jpg",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/55f854224586713.680dffc4ae514.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/126ee8224586713.680dffc4ad649.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2063fd224586713.680dffc4ac5ba.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e5606f224586713.680dffc4adc6a.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f31382224586713.680dffc4abde2.png","https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/b54a3f224586713.680dffc4ab5b1.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8683b5224586713.680dffc4ace9f.jpg"],url:"https://www.behance.net/gallery/224586713/Branding-for-Cricket-team-(India)"},
+ {id:8,t:"Design. Influence. Impact.",f:"social",y:"2024",d:"Strategic political campaign visuals for Karnataka — culturally resonant designs for community outreach.",tags:[["Campaign Design","rgba(245,158,11,.15)","#F59E0B"],["Digital","rgba(245,158,11,.1)","#F59E0B"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/4599fc211837325.672a8519b23c3.png",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/4599fc211837325.672a8519b23c3.png","https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/9ea1a3211837325.672a8519b3295.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/49bf05211837325.672a8519bad39.jpg"],url:"https://www.behance.net/gallery/211837325/Design-Influence-Impact"},
+ {id:9,t:"Aerotech Elevators — Catalogue",f:"print",y:"2025",d:"Premium product catalogue for an elevator brand — editorial layout, product pages, and brand consistency throughout.",tags:[["Catalogue","rgba(6,182,212,.15)","#06B6D4"],["Print","rgba(6,182,212,.1)","#06B6D4"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e2e344219468119.67b31504e967b.jpg",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e2e344219468119.67b31504e967b.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/0ec4f1219468119.67b3126fa4cee.jpeg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/67ca22219468119.67b31504eabe3.jpg"],url:"https://www.behance.net/gallery/219468119/Catalogue-Design-Aerotech-Elevators"},
+ {id:10,t:"Social Media 2D Poster Series",f:"social",y:"2023",d:"Vibrant 2D social media posters for brand advertising — web banners, promotional posts, and Instagram content.",tags:[["Social Media","rgba(124,58,237,.15)","#7C3AED"],["Posters","rgba(124,58,237,.1)","#7C3AED"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/492685187130337.658205afbf652.jpg",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/492685187130337.658205afbf652.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/ec4b9e187130337.658205afc0076.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/57a7b4187130337.658205afc0abf.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/128407187130337.658205afbe852.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/18b604187130337.658205afbde41.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6c6618187130337.658205afbce16.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/bae4d4187130337.658205afbbd9b.jpg"],url:"https://www.behance.net/gallery/187130337/Social-Media-2D-posters"},
+ {id:11,t:"Cheyara — Homemade Food Branding",f:"branding",y:"2024",d:"Warm brand identity for a healthy homemade food brand — logo, visual identity, and packaging direction.",tags:[["Food Branding","rgba(16,185,129,.15)","#10B981"],["Logo Design","rgba(16,185,129,.1)","#10B981"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/041b6a212117677.672f75784691f.jpg",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/041b6a212117677.672f75784691f.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2d3262212117677.672f7578462a7.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6eaa44212117677.672f757847cfa.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/c7f9f4212117677.672f75784834d.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/75c06b212117677.672f75784709d.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/eb7fb8212117677.672f757847636.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2a6a70212117677.672f7578489e7.jpg"],url:"https://www.behance.net/gallery/212117677/Branding-Cheyara-A-healthy-Home-made-Food"},
+ {id:12,t:"Rubber Stamp Design Collection",f:"print",y:"2025",d:"Custom rubber stamp designs for brands — logo stamps, address stamps, cloud kitchen seals, and decorative stamps.",tags:[["Print","rgba(236,72,153,.15)","#EC4899"],["Illustration","rgba(236,72,153,.1)","#EC4899"]],cover:"https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/a2c370221182361.67d0374d0b30e.jpg",imgs:["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/a2c370221182361.67d0374d0b30e.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d1a369221182361.67def3e8e58ca.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/64412a221182361.67def3e8e53dd.png","https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/34755e221182361.67d0374d0ba90.png","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/a5a613221182361.67d0374d0c18b.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/0da3f5221182361.67d03942d9162.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/848707221182361.67d469e263023.jpeg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1565d9221182361.67d469e260c57.jpeg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/ff0c23221182361.67d71780c7a3c.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d0d78e221182361.67d71780c728f.jpg"],url:"https://www.behance.net/gallery/221182361/Rubber-stamp-design"}
+];
+
+/* ---- RENDER PROJECTS ---- */
+function render(filter='all'){
+  const g=document.getElementById('pg');
+  const list=filter==='all'?PX:PX.filter(p=>p.f===filter);
+  g.innerHTML=list.map(p=>`
+    <div class="pc rv" onclick="olb(${p.id})">
+      <div class="piw"><img src="${p.cover}" alt="${p.t}" loading="lazy"><div class="po"><div class="pvb">View Project ↗</div></div></div>
+      <div class="pi">
+        <div class="ptags">${p.tags.map(([l,bg,c])=>`<span class="ptag" style="background:${bg};color:${c}">${l}</span>`).join('')}</div>
+        <h3 class="ptit">${p.t}</h3>
+        <p class="pdsc">${p.d}</p>
+        <div class="pft"><span class="pyr">${p.y}</span><a href="${p.url}" target="_blank" rel="noopener" class="plnk" onclick="event.stopPropagation()">Behance ↗</a></div>
+      </div>
+    </div>`).join('');
+  if(window.VanillaTilt&&window.innerWidth>768){
+    VanillaTilt.init(document.querySelectorAll('.pc'),{max:7,speed:400,glare:true,'max-glare':.08,perspective:1000});
+  }
+  orv();
+}
+
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',function(){
+  document.querySelectorAll('.fb').forEach(x=>x.classList.remove('act'));
+  this.classList.add('act');
+  render(this.dataset.f);
+}));
+
+/* ---- LIGHTBOX ---- */
+let CUR=null,CI=0;
+function olb(id){
+  CUR=PX.find(p=>p.id===id);CI=0;ulb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function ulb(){
+  const imgs=CUR.imgs;
+  document.getElementById('lbimg').src=imgs[CI];
+  document.getElementById('lbtit').textContent=CUR.t;
+  document.getElementById('lbct').textContent=`${CI+1} / ${imgs.length}`;
+  document.getElementById('lbth').innerHTML=imgs.map((im,i)=>`<div class="lbt${i===CI?' act':''}" onclick="jmp(${i})"><img src="${im}" alt="" loading="lazy"></div>`).join('');
+}
+function jmp(i){CI=i;ulb();}
+function clb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('lbc').onclick=clb;
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)clb();});
+document.getElementById('lbp').onclick=()=>{if(!CUR)return;CI=(CI-1+CUR.imgs.length)%CUR.imgs.length;ulb();};
+document.getElementById('lbnx').onclick=()=>{if(!CUR)return;CI=(CI+1)%CUR.imgs.length;ulb();};
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='Escape')clb();
+  if(e.key==='ArrowRight')document.getElementById('lbnx').click();
+  if(e.key==='ArrowLeft')document.getElementById('lbp').click();
+});
+
+/* Touch swipe for lightbox */
+let tsx=0;
+document.getElementById('lb').addEventListener('touchstart',e=>{tsx=e.touches[0].clientX;},{passive:true});
+document.getElementById('lb').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tsx;
+  if(Math.abs(dx)>50){dx<0?document.getElementById('lbnx').click():document.getElementById('lbp').click();}
+},{passive:true});
+
+/* ---- THREE.JS BACKGROUND ---- */
+(function(){
+  const cv=document.getElementById('tc');
+  if(!window.THREE)return;
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  R.setSize(cv.offsetWidth||innerWidth,cv.offsetHeight||innerHeight);
+  R.setClearColor(0,0);
+  const S=new THREE.Scene();
+  const C=new THREE.PerspectiveCamera(60,(cv.offsetWidth||innerWidth)/(cv.offsetHeight||innerHeight),.1,1000);
+  C.position.z=30;
+
+  /* Particles */
+  const cnt=innerWidth<768?600:1800;
+  const geo=new THREE.BufferGeometry();
+  const pos=new Float32Array(cnt*3),col=new Float32Array(cnt*3);
+  const pal=[new THREE.Color('#7C3AED'),new THREE.Color('#EC4899'),new THREE.Color('#06B6D4'),new THREE.Color('#10B981'),new THREE.Color('#F59E0B')];
+  for(let i=0;i<cnt;i++){
+    pos[i*3]=(Math.random()-.5)*80;pos[i*3+1]=(Math.random()-.5)*80;pos[i*3+2]=(Math.random()-.5)*40;
+    const c=pal[Math.floor(Math.random()*pal.length)];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+  }
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:.14,vertexColors:true,transparent:true,opacity:.65,sizeAttenuation:true}));
+  S.add(pts);
+
+  /* Wireframe shapes */
+  const shps=[];
+  const sgs=[new THREE.IcosahedronGeometry(2,0),new THREE.OctahedronGeometry(1.5,0),new THREE.TetrahedronGeometry(1.8,0),new THREE.IcosahedronGeometry(1.2,0)];
+  const sc=['#7C3AED','#EC4899','#06B6D4','#10B981','#F59E0B','#7C3AED'];
+  for(let i=0;i<7;i++){
+    const m=new THREE.Mesh(sgs[i%sgs.length],new THREE.MeshBasicMaterial({color:sc[i%sc.length],wireframe:true,transparent:true,opacity:.12}));
+    m.position.set((Math.random()-.5)*35,(Math.random()-.5)*25,(Math.random()-.5)*20);
+    m.rotation.set(Math.random()*Math.PI*2,Math.random()*Math.PI*2,0);
+    shps.push(m);S.add(m);
+  }
+
+  let mx=0,my=0;
+  document.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=-(e.clientY/innerHeight-.5)*2;});
+
+  let t=0;
+  (function loop(){
+    requestAnimationFrame(loop);t+=.004;
+    pts.rotation.y=t*.05+mx*.018;pts.rotation.x=my*.01;
+    shps.forEach((s,i)=>{s.rotation.x+=.003*(i%2?1:-1);s.rotation.y+=.004*(i%3?1:-1);s.position.y+=Math.sin(t+i)*.003;});
+    R.render(S,C);
+  })();
+
+  window.addEventListener('resize',()=>{
+    R.setSize(cv.offsetWidth,cv.offsetHeight);
+    C.aspect=cv.offsetWidth/cv.offsetHeight;C.updateProjectionMatrix();
+  });
+})();
+
+/* ---- CURSOR ---- */
+(function(){
+  if(innerWidth<=768)return;
+  const cur=document.getElementById('cur'),cf=document.getElementById('curf');
+  let fx=0,fy=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;cur.style.left=cx+'px';cur.style.top=cy+'px';});
+  (function af(){fx+=(cx-fx)*.12;fy+=(cy-fy)*.12;cf.style.left=fx+'px';cf.style.top=fy+'px';requestAnimationFrame(af);})();
+  document.querySelectorAll('a,button,.pc,.fb').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.classList.add('h');cf.classList.add('h');});
+    el.addEventListener('mouseleave',()=>{cur.classList.remove('h');cf.classList.remove('h');});
+  });
+})();
+
+/* ---- SCROLL REVEAL ---- */
+function orv(){
+  const ob=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>{
+          e.target.classList.add('vis');
+          e.target.querySelectorAll('.skf').forEach(f=>f.style.width=f.dataset.p+'%');
+        },i*60);
+        ob.unobserve(e.target);
+      }
+    });
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv:not(.vis)').forEach(el=>ob.observe(el));
+}
+
+/* ---- NAV ---- */
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('sc',scrollY>50);});
+document.getElementById('hbg').onclick=()=>{document.getElementById('mnav').classList.add('open');document.body.style.overflow='hidden';};
+document.getElementById('mcls').onclick=cmn;
+function cmn(){document.getElementById('mnav').classList.remove('open');document.body.style.overflow='';}
+
+/* ---- PRELOADER & INIT ---- */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('pre').classList.add('gone');
+    render();
+    orv();
+    document.querySelector('#hero .rv').classList.add('vis');
+    /* GSAP hero entrance */
+    if(window.gsap){
+      gsap.from('.ht .l1,.ht .l2,.ht .l3',{y:70,opacity:0,duration:1,stagger:.18,ease:'power4.out',delay:.2});
+      gsap.from('.hbadge',{y:30,opacity:0,duration:.8,delay:.1,ease:'power3.out'});
+      gsap.from('.hsub',{y:30,opacity:0,duration:.8,delay:.55,ease:'power3.out'});
+      gsap.from('.hctas',{y:30,opacity:0,duration:.8,delay:.72,ease:'power3.out'});
+      gsap.from('.hstats .st',{y:30,opacity:0,duration:.7,stagger:.1,delay:.9,ease:'power3.out'});
+      if(window.ScrollTrigger){
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.sc').forEach((el,i)=>{
+          gsap.from(el,{scrollTrigger:{trigger:el,start:'top 88%'},y:50,opacity:0,duration:.7,delay:i*.08,ease:'power3.out'});
+        });
+      }
+    }
+    /* Skill bars */
+    const so=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.skf').forEach(f=>f.style.width=f.dataset.p+'%');so.unobserve(e.target);}});
+    },{threshold:.3});
+    const ab=document.getElementById('about');if(ab)so.observe(ab);
+  },1800);
+});
+</script>
+</body>
+</html>
